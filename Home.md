@@ -10,16 +10,20 @@ Welcome to the test_wiki rest_api_v3
 
 `YYYY-MM-DDTHH:MM:SSZ`
 
-Общее представление 
+# Общее представление 
 При запросе списка ресурсов, каждый элемент включает в себя ряд "общих"  параметров, которыми обладает данный ресурс. Это называется `общее представление` ресурса. Для API, вычисление некоторых параметров требует больших временных затрат, поэтому, в целях увеличения быстродействия, для получения детальной информации нужно выполнить отдельный запрос `(детальное представление)`.
 
+Пример: При запросе списка репозиториев, вы получаете `общее представление` каждого из них. 
+`GET /orgs/octokit/repos`
 
-Summary representations
-When you fetch a list of resources, the response includes a subset of the attributes for that resource. This is the "summary" representation of the resource. (Some attributes are computationally expensive for the API to provide. For performance reasons, the summary representation excludes those attributes. To obtain those attributes, fetch the "detailed" representation.)
+# Детальное представление
+При запросе конкретного ресурса, ответ включает в себя все параметры данного ресурса. Это называется `детальным представлением`. Стоит отметить, что при авторизация может влиять на количество деталей ресурса, используемых в представлении.
+Пример:
+При запросе конкретного репозитория, вы получаете `"детальное представление"` репозитория.
+По запросу мы получаем `"детальное представление` о репозитории octokit/octokit.rb
 
-Example: When you get a list of repositories, you get the summary representation of each repository. Here, we fetch the list of repositories owned by the octokit organization:
+`GET /repos/octokit/octokit.rb`
 
-GET /orgs/octokit/repos
 Detailed representations
 When you fetch an individual resource, the response typically includes all attributes for that resource. This is the "detailed" representation of the resource. (Note that authorization sometimes influences the amount of detail included in the representation.)
 
