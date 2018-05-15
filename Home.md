@@ -21,11 +21,14 @@ Welcome to the test_wiki rest_api_v3
 
 # Детальное представление
 При запросе конкретного ресурса, ответ включает в себя все параметры данного ресурса. Это называется `детальным представлением`. Стоит отметить, что при авторизация может влиять на количество деталей ресурса, используемых в представлении.
-Пример:
+
+**Пример:**
+
+`GET /repos/octokit/octokit.rb`
+
 При запросе конкретного репозитория, вы получаете `"детальное представление"` репозитория.
 По запросу мы получаем `"детальное представление` о репозитории octokit/octokit.rb
 
-`GET /repos/octokit/octokit.rb`
 
 Detailed representations
 When you fetch an individual resource, the response typically includes all attributes for that resource. This is the "detailed" representation of the resource. (Note that authorization sometimes influences the amount of detail included in the representation.)
