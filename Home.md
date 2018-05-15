@@ -11,7 +11,8 @@ Welcome to the test_wiki rest_api_v3
 `YYYY-MM-DDTHH:MM:SSZ`
 
 Общее представление 
-При запросе списка ресурсов, ответ включает в себя ряд "общих"  параметров, которыми обладает данный ресурс.
+При запросе списка ресурсов, каждый элемент включает в себя ряд "общих"  параметров, которыми обладает данный ресурс. Это называется `общее представление` ресурса. Для API, вычисление некоторых параметров требует больших временных затрат, поэтому, в целях увеличения быстродействия, для получения детальной информации нужно выполнить отдельный запрос `(детальное представление)`.
+
 
 Summary representations
 When you fetch a list of resources, the response includes a subset of the attributes for that resource. This is the "summary" representation of the resource. (Some attributes are computationally expensive for the API to provide. For performance reasons, the summary representation excludes those attributes. To obtain those attributes, fetch the "detailed" representation.)
